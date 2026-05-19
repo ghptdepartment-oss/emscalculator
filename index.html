@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elderly Mobility Scale (EMS) Interactive Scoring v2</title>
+  <style>
+    :root{--bg:#f3f6fb;--surface:#ffffff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;--line:#dbe3ee;--accent:#2563eb;--accent-2:#1d4ed8;--ok:#0f766e;--shadow:0 10px 30px rgba(15,23,42,.08);--radius:18px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f8fbff 0%,var(--bg) 100%);color:var(--text);line-height:1.5}
+    .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 28px}
+    .hero{background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+    h1{margin:0 0 8px;font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-0.02em}
+    .lead{margin:0;color:var(--muted);font-size:15px}
+    .subrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#eaf2ff;color:#1e3a8a;font-size:12px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .item h2{font-size:17px;margin:0 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;line-height:1.25}
+    .item h2 span{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
+    .options{display:grid;gap:8px}
+    label.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:.16s ease;background:var(--surface-2)}
+    label.opt:hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}
+    input[type=radio]{margin-top:3px;transform:scale(1.06);accent-color:var(--accent)}
+    .opt strong{color:var(--accent-2)}
+    .note,.warn,.small{font-size:13px;line-height:1.45;color:var(--muted)}
+    .warn{margin-top:10px;padding:10px 12px;border-left:4px solid #f59e0b;background:#fffbeb;border-radius:10px;color:#92400e}
+    .footer-score{margin-top:16px;position:sticky;bottom:10px;z-index:5}
+    .scorebox{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+    .total{font-size:44px;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-0.04em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--text);box-shadow:0 1px 1px rgba(15,23,42,.03)}
+    .btn:hover{border-color:#93c5fd;background:#eff6ff}
+    .result{margin-top:8px}
+    @media (max-width:640px){.wrap{padding:14px}.hero,.card{padding:14px}.item h2{font-size:16px}.total{font-size:38px}.footer-score{position:static}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Elderly Mobility Scale (EMS)</h1>
+      <p class="lead">Select one option for each item. The total score is calculated automatically.</p>
+      <div class="subrow">
+        <span class="pill">Interactive scoring</span>
+        <span class="pill">Maximum score: 20</span>
+        <span class="pill">7 items</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card item" data-item="1"><h2>1. Lying to Sitting <span>Max 2</span></h2><div class="options"><label class="opt"><input type="radio" name="i1" value="2"><div><strong>2</strong> Independent</div></label><label class="opt"><input type="radio" name="i1" value="1"><div><strong>1</strong> Needs help of 1 person</div></label><label class="opt"><input type="radio" name="i1" value="0"><div><strong>0</strong> Needs help of &gt; 1 person</div></label></div></div>
+      <div class="card item" data-item="2"><h2>2. Sitting to Lying <span>Max 2</span></h2><div class="options"><label class="opt"><input type="radio" name="i2" value="2"><div><strong>2</strong> Independent</div></label><label class="opt"><input type="radio" name="i2" value="1"><div><strong>1</strong> Needs help of 1 person</div></label><label class="opt"><input type="radio" name="i2" value="0"><div><strong>0</strong> Needs help of &gt; 1 person</div></label></div></div>
+      <div class="card item" data-item="3"><h2>3. Sitting to Stand <span>Max 3</span></h2><div class="options"><label class="opt"><input type="radio" name="i3" value="3"><div><strong>3</strong> Independent &lt; 3 seconds</div></label><label class="opt"><input type="radio" name="i3" value="2"><div><strong>2</strong> Independent &gt; 3 seconds</div></label><label class="opt"><input type="radio" name="i3" value="1"><div><strong>1</strong> Needs help of 1 person (verbal / physical)</div></label><label class="opt"><input type="radio" name="i3" value="0"><div><strong>0</strong> Needs help of &gt; 1 person</div></label></div></div>
+      <div class="card item" data-item="4"><h2>4. Stand <span>Max 3</span></h2><div class="options"><label class="opt"><input type="radio" name="i4" value="3"><div><strong>3</strong> Stands without support and able to reach</div></label><label class="opt"><input type="radio" name="i4" value="2"><div><strong>2</strong> Stands without support but needs support to reach</div></label><label class="opt"><input type="radio" name="i4" value="1"><div><strong>1</strong> Stand but needs support</div></label><label class="opt"><input type="radio" name="i4" value="0"><div><strong>0</strong> Stand only with physical support</div></label></div></div>
+      <div class="card item" data-item="5"><h2>5. Gait <span>Max 3</span></h2><div class="options"><label class="opt"><input type="radio" name="i5" value="3"><div><strong>3</strong> Independent (including use of stick / quad)</div></label><label class="opt"><input type="radio" name="i5" value="2"><div><strong>2</strong> Independent (with frame / rollator)</div></label><label class="opt"><input type="radio" name="i5" value="1"><div><strong>1</strong> Mobile with walking aid but erratic / unsafe turning requires occasional supervision</div></label><label class="opt"><input type="radio" name="i5" value="0"><div><strong>0</strong> Needs physical help to walk or constant supervision</div></label></div><div class="warn">Score only if the patient can walk with supervision / independent and &gt; 6m.</div></div>
+      <div class="card item" data-item="6"><h2>6. Timed Walk (6m) <span>Max 3</span></h2><div class="options"><label class="opt"><input type="radio" name="i6" value="3"><div><strong>3</strong> Under 15 seconds</div></label><label class="opt"><input type="radio" name="i6" value="2"><div><strong>2</strong> 16–30 seconds</div></label><label class="opt"><input type="radio" name="i6" value="1"><div><strong>1</strong> Over 30 seconds</div></label><label class="opt"><input type="radio" name="i6" value="0"><div><strong>0</strong> Unable to cover 6m</div></label></div><div class="warn">Score only if the patient can walk with supervision / independent and &gt; 6m.</div></div>
+      <div class="card item" data-item="7"><h2>7. Functional Reach <span>Max 4</span></h2><div class="options"><label class="opt"><input type="radio" name="i7" value="4"><div><strong>4</strong> Over 20 cm (8 inch)</div></label><label class="opt"><input type="radio" name="i7" value="2"><div><strong>2</strong> 10–20 cm (4–8 inch)</div></label><label class="opt"><input type="radio" name="i7" value="0"><div><strong>0</strong> Under 10 cm (4 inch)</div></label></div></div>
+    </div>
+
+    <div class="card footer-score">
+      <div class="scorebox">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:20px;display:block;">Total Score</h2>
+          <div class="total" id="total">0</div>
+          <div class="small">Maximum possible score: 20</div>
+          <div class="note result" id="interpretation"></div>
+        </div>
+        <button class="btn" id="resetBtn" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const totalEl = document.getElementById('total');
+    const interpretationEl = document.getElementById('interpretation');
+    const resetBtn = document.getElementById('resetBtn');
+    function calc(){
+      let total = 0, answered = 0;
+      document.querySelectorAll('.item').forEach(item => {
+        const checked = item.querySelector('input[type=radio]:checked');
+        if(checked){ total += Number(checked.value); answered += 1; }
+      });
+      totalEl.textContent = total;
+      interpretationEl.textContent = answered < 7 ? '' : (total >= 14 ? 'Higher EMS score suggests better mobility.' : 'Lower EMS score suggests greater mobility assistance needs.');
+    }
+    document.addEventListener('change', calc);
+    resetBtn.addEventListener('click', ()=>{document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false); calc();});
+    calc();
+  </script>
+</body>
+</html>
